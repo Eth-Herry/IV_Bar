@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Session — INFUSE IV Bar</title>
+  <meta name="description" content="Book your IV therapy session at INFUSE. Same-day and walk-in appointments available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+
+    /* ─── BOOKING HERO ─── */
+    .booking-hero {
+      min-height: 52dvh;
+      background: var(--dark-bg);
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--nav-height) + 40px) 5% 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 40% 60% at 70% 40%, rgba(196,154,82,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 25% 35% at 15% 75%, rgba(196,154,82,0.04) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .booking-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(196,154,82,0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    .booking-hero-inner {
+      max-width: var(--max-width);
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .booking-hero-headline {
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      color: var(--text-on-dark);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+    }
+
+    .booking-hero-headline em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .booking-hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .booking-hero-desc {
+      font-size: 0.9rem;
+      color: rgba(240, 235, 224, 0.5);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 380px;
+    }
+
+    .booking-hero-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .booking-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      border: 1px solid var(--dark-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 1px;
+    }
+
+    .booking-badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ─── SELECTED DRIP BANNER ─── */
+    .selected-drip-banner {
+      background: var(--dark-surface);
+      border-bottom: 1px solid var(--dark-border);
+      border-top: 1px solid var(--dark-border);
+      padding: 1.5rem 5%;
+      display: none; /* shown via JS if drip param exists */
+    }
+
+    .selected-drip-banner.visible { display: block; }
+
+    .selected-drip-banner-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .selected-drip-info {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .selected-drip-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .selected-drip-name-text {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--text-on-dark);
+      font-weight: 400;
+    }
+
+    .selected-drip-price-text {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .change-drip-link {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      border-bottom: 1px solid rgba(106,96,80,0.4);
+      padding-bottom: 1px;
+      transition: color 0.3s;
+    }
+
+    .change-drip-link:hover { color: var(--text-on-dark); }
+
+    /* ─── MAIN BOOKING AREA ─── */
+    .booking-main {
+      background: var(--dark-bg);
+      padding: 80px 5% 120px;
+    }
+
+    .booking-main-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* ─── SIDEBAR INFO ─── */
+    .booking-sidebar {}
+
+    .booking-sidebar-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: var(--text-on-dark);
+      margin-bottom: 2rem;
+    }
+
+    .booking-info-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .booking-info-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .booking-info-value {
+      font-size: 0.9rem;
+      color: rgba(240, 235, 224, 0.6);
+      line-height: 1.7;
+    }
+
+    .booking-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid var(--dark-border);
+      padding-top: 2rem;
+    }
+
+    .booking-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      font-size: 0.875rem;
+      color: rgba(240, 235, 224, 0.5);
+      line-height: 1.5;
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(196,154,82,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .booking-policy {
+      margin-top: 2.5rem;
+      padding: 1.25rem;
+      background: var(--accent-subtle);
+      border: 1px solid var(--dark-border);
+      border-radius: 2px;
+    }
+
+    .booking-policy-text {
+      font-size: 0.78rem;
+      color: var(--text-muted-dark);
+      line-height: 1.7;
+    }
+
+    /* ─── CALENDAR AREA ─── */
+    .booking-calendar-area {}
+
+    .calendar-placeholder {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: 3px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calendar-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--dark-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--dark-border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+    }
+
+    .calendar-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 1;
+      background: var(--dark-bg);
+    }
+
+    .calendar-placeholder-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--text-on-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .calendar-placeholder-sub {
+      font-size: 0.875rem;
+      color: var(--text-muted-dark);
+      max-width: 320px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .calendar-placeholder-cta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .calendar-temp-form {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      margin-top: 1rem;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--text-dim-dark);
+      letter-spacing: 0.06em;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .form-input-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-input {
+      flex: 1;
+      background: var(--dark-bg);
+      border: 1px solid var(--dark-border);
+      border-radius: 2px;
+      padding: 0.875rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--text-on-dark);
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-input::placeholder { color: var(--text-dim-dark); }
+
+    .form-input:focus { border-color: rgba(196,154,82,0.4); }
+
+    .form-select {
+      width: 100%;
+      background: var(--dark-bg);
+      border: 1px solid var(--dark-border);
+      border-radius: 2px;
+      padding: 0.875rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--text-on-dark);
+      transition: border-color 0.3s;
+      outline: none;
+      margin-bottom: 0.75rem;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .form-select:focus { border-color: rgba(196,154,82,0.4); }
+
+    .form-select option { background: var(--dark-surface); }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: var(--accent);
+      color: var(--dark-bg);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s var(--ease-out);
+    }
+
+    .form-submit:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    /* ─── CONTACT SECTION ─── */
+    .booking-contact {
+      background: var(--dark-surface);
+      border-top: 1px solid var(--dark-border);
+      padding: 80px 5%;
+    }
+
+    .booking-contact-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .contact-block {
+      padding: 0 2.5rem;
+      border-right: 1px solid var(--dark-border);
+    }
+
+    .contact-block:first-child { padding-left: 0; }
+    .contact-block:last-child { border-right: none; }
+
+    .contact-block-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      margin-bottom: 1rem;
+    }
+
+    .contact-block-value {
+      font-size: 0.9rem;
+      color: rgba(240, 235, 224, 0.6);
+      line-height: 1.75;
+    }
+
+    .contact-block-value strong {
+      display: block;
+      font-weight: 500;
+      color: var(--text-on-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-block-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: rgba(240, 235, 224, 0.5);
+    }
+
+    .hours-day { color: rgba(240, 235, 224, 0.35); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .booking-hero-inner { grid-template-columns: 1fr; }
+      .booking-main-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .booking-contact-inner { grid-template-columns: 1fr 1fr; }
+      .contact-block { padding: 1.5rem; border-right: none; border-bottom: 1px solid var(--dark-border); }
+      .contact-block:nth-child(2n) { border-left: 1px solid var(--dark-border); }
+      .contact-block:last-child, .contact-block:nth-last-child(2) { border-bottom: none; }
+    }
+
+    @media (max-width: 600px) {
+      .booking-contact-inner { grid-template-columns: 1fr; }
+      .contact-block { border-left: none !important; }
+      .selected-drip-banner-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .form-input-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─── -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">INF<span>U</span>SE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Book</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ─── BOOKING HERO ─── -->
+  <section class="booking-hero">
+    <div class="booking-hero-inner">
+      <div class="reveal">
+        <p class="section-label">Reserve Your Session</p>
+        <h1 class="booking-hero-headline">
+          Book Your<br>
+          <em>Session.</em>
+        </h1>
+      </div>
+      <div class="booking-hero-right reveal reveal-delay-2">
+        <p class="booking-hero-desc">
+          Select a time that works for you. Walk-ins are welcome — same-day availability most days. Our nursing team will confirm your appointment within the hour.
+        </p>
+        <div class="booking-hero-badges">
+          <span class="booking-badge">
+            <span class="booking-badge-dot"></span>
+            Same-day available
+          </span>
+          <span class="booking-badge">
+            <span class="booking-badge-dot"></span>
+            Walk-ins welcome
+          </span>
+          <span class="booking-badge">
+            <span class="booking-badge-dot"></span>
+            No commitment required
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SELECTED DRIP BANNER (populated by JS) ─── -->
+  <div class="selected-drip-banner" id="selectedDripBanner">
+    <div class="selected-drip-banner-inner">
+      <div class="selected-drip-info">
+        <div>
+          <p class="selected-drip-label">Selected Drip</p>
+          <div id="selected-drip-info"></div>
+        </div>
+      </div>
+      <a href="services.html" class="change-drip-link">Change selection</a>
+    </div>
+  </div>
+
+  <!-- ─── MAIN BOOKING AREA ─── -->
+  <section class="booking-main">
+    <div class="booking-main-inner">
+
+      <!-- Left sidebar: info -->
+      <div class="booking-sidebar reveal">
+        <h2 class="booking-sidebar-title">What to<br>expect.</h2>
+
+        <div class="booking-info-block">
+          <p class="booking-info-label">Location</p>
+          <p class="booking-info-value">
+            123 Wellness Boulevard, Suite 200<br>
+            Miami, FL 33101<br>
+            Free parking available on-site
+          </p>
+        </div>
+
+        <div class="booking-info-block">
+          <p class="booking-info-label">Session Length</p>
+          <p class="booking-info-value">
+            30–90 minutes depending on your selected drip. Plan for an extra 10 minutes for intake on your first visit.
+          </p>
+        </div>
+
+        <div class="booking-info-block">
+          <p class="booking-info-label">What to Bring</p>
+          <p class="booking-info-value">
+            A valid ID and any relevant medical information. No fasting required. Staying well-hydrated before your session improves IV placement.
+          </p>
+        </div>
+
+        <div class="booking-checklist">
+          <div class="booking-check-item">
+            <div class="check-icon">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#c49a52" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Administered by a licensed registered nurse
+          </div>
+          <div class="booking-check-item">
+            <div class="check-icon">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#c49a52" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Sterile, single-use IV equipment
+          </div>
+          <div class="booking-check-item">
+            <div class="check-icon">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#c49a52" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Pharmaceutical-grade nutrients only
+          </div>
+          <div class="booking-check-item">
+            <div class="check-icon">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#c49a52" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            No downtime — return to normal activity immediately
+          </div>
+          <div class="booking-check-item">
+            <div class="check-icon">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5L3.5 6.5L7.5 2.5" stroke="#c49a52" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Free consultation included on first visit
+          </div>
+        </div>
+
+        <div class="booking-policy">
+          <p class="booking-policy-text">
+            Cancellations accepted up to 4 hours before your appointment at no charge. Late cancellations or no-shows may incur a $25 reservation fee.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Calendar + interim form -->
+      <div class="booking-calendar-area reveal reveal-delay-1">
+        <div class="calendar-placeholder">
+          <!-- Calendar icon -->
+          <div class="calendar-icon-wrap">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect x="4" y="6" width="24" height="22" rx="3" stroke="#c49a52" stroke-width="1.3"/>
+              <path d="M4 13H28" stroke="#c49a52" stroke-width="1.3"/>
+              <path d="M10 4V9M22 4V9" stroke="#c49a52" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="9" y="17" width="4" height="4" rx="1" fill="#c49a52" opacity="0.5"/>
+              <rect x="19" y="17" width="4" height="4" rx="1" fill="#c49a52" opacity="0.3"/>
+              <rect x="9" y="23" width="4" height="2" rx="1" fill="#c49a52" opacity="0.2"/>
+              <rect x="14" y="17" width="4" height="4" rx="1" fill="#c49a52" opacity="0.2"/>
+            </svg>
+          </div>
+
+          <h2 class="calendar-placeholder-title">Online Booking Coming Soon</h2>
+          <p class="calendar-placeholder-sub">
+            We're integrating our scheduling system. In the meantime, request your appointment below and we'll confirm within 2 hours.
+          </p>
+
+          <!-- Interim contact form -->
+          <form class="calendar-temp-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-input-row">
+              <input class="form-input" type="text" placeholder="First name" required>
+              <input class="form-input" type="text" placeholder="Last name" required>
+            </div>
+            <div class="form-input-row">
+              <input class="form-input" type="email" placeholder="Email address" required>
+              <input class="form-input" type="tel" placeholder="Phone number">
+            </div>
+            <select class="form-select" id="dripSelect">
+              <option value="" disabled selected>Select a drip formulation</option>
+              <option value="foundation">The Foundation — $99</option>
+              <option value="myers">The Myers Classic — $139</option>
+              <option value="immunity">The Immunity Shield — $149</option>
+              <option value="energize">The Energize — $159</option>
+              <option value="athlete">The Athlete — $169</option>
+              <option value="radiance">The Radiance — $179</option>
+              <option value="recovery">The Recovery — $189</option>
+              <option value="clarity">The Clarity — $229</option>
+            </select>
+            <div class="form-input-row">
+              <input class="form-input" type="date" placeholder="Preferred date">
+              <select class="form-select" style="margin-bottom:0; flex:1;">
+                <option value="" disabled selected>Preferred time</option>
+                <option>Morning (8am – 11am)</option>
+                <option>Midday (11am – 2pm)</option>
+                <option>Afternoon (2pm – 5pm)</option>
+                <option>Evening (5pm – 8pm)</option>
+              </select>
+            </div>
+            <button type="submit" class="form-submit">Request Appointment</button>
+            <p class="form-note">We'll contact you within 2 hours to confirm. Walk-ins always welcome.</p>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CONTACT INFO ─── -->
+  <section class="booking-contact">
+    <div class="booking-contact-inner reveal">
+      <div class="contact-block">
+        <p class="contact-block-label">Address</p>
+        <p class="contact-block-value">
+          <strong>INFUSE IV Bar</strong>
+          123 Wellness Boulevard<br>
+          Suite 200<br>
+          Miami, FL 33101
+        </p>
+      </div>
+      <div class="contact-block">
+        <p class="contact-block-label">Contact</p>
+        <p class="contact-block-value">
+          <strong>(305) 000-0000</strong>
+          hello@infusebar.com<br><br>
+          Text or call for same-day appointments
+        </p>
+      </div>
+      <div class="contact-block">
+        <p class="contact-block-label">Hours</p>
+        <div class="contact-block-hours">
+          <div class="hours-row">
+            <span class="hours-day">Mon – Fri</span>
+            <span>8:00 am – 8:00 pm</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span>9:00 am – 7:00 pm</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span>10:00 am – 5:00 pm</span>
+          </div>
+          <div class="hours-row" style="margin-top:0.5rem;">
+            <span class="hours-day">Holidays</span>
+            <span style="color: var(--accent);">Call ahead</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <p class="contact-block-label">Walk-ins</p>
+        <p class="contact-block-value">
+          <strong>Always welcome</strong>
+          No appointment needed for most drips. Peak hours: 10am–1pm on weekdays. Shorter wait outside peak hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo">INF<span>U</span>SE</p>
+          <p class="footer-tagline">Medical-grade IV therapy administered by licensed professionals. Premium wellness, delivered precisely.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Navigate</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Drips</p>
+          <ul class="footer-links">
+            <li><a href="booking.html?drip=myers">The Myers Classic</a></li>
+            <li><a href="booking.html?drip=immunity">The Immunity Shield</a></li>
+            <li><a href="booking.html?drip=radiance">The Radiance</a></li>
+            <li><a href="booking.html?drip=athlete">The Athlete</a></li>
+            <li><a href="services.html">View All</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Find Us</p>
+          <div class="footer-contact-row">
+            <p class="footer-contact-label">Address</p>
+            <p class="footer-contact-value">123 Wellness Boulevard<br>Suite 200, Miami, FL 33101</p>
+          </div>
+          <div class="footer-contact-row">
+            <p class="footer-contact-label">Hours</p>
+            <p class="footer-contact-value">Mon–Sat: 8am – 8pm<br>Sun: 10am – 5pm</p>
+          </div>
+          <div class="footer-contact-row">
+            <p class="footer-contact-label">Phone</p>
+            <p class="footer-contact-value">(305) 000-0000</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 INFUSE IV Bar. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Medical Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Show selected drip banner if URL param present
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const drip   = params.get('drip');
+      const banner = document.getElementById('selectedDripBanner');
+      const select = document.getElementById('dripSelect');
+
+      if (drip && banner) {
+        banner.classList.add('visible');
+        if (select) {
+          // Pre-select the matching option
+          for (let opt of select.options) {
+            if (opt.value === drip) {
+              opt.selected = true;
+              break;
+            }
+          }
+        }
+      }
+    })();
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Request Sent — We\'ll be in touch soon.';
+      btn.style.background = 'rgba(196,154,82,0.3)';
+      btn.style.color = 'rgba(196,154,82,0.8)';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>

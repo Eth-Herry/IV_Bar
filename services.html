@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — INFUSE IV Bar</title>
+  <meta name="description" content="Explore INFUSE's complete menu of medical-grade IV drip formulations. From immunity boosting to beauty, energy, and recovery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+
+    /* ─── SERVICES HERO ─── */
+    .services-hero {
+      min-height: 62dvh;
+      background: var(--dark-bg);
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--nav-height) + 40px) 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 70% at 80% 30%, rgba(196,154,82,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 40% at 10% 80%, rgba(196,154,82,0.05) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .services-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(196,154,82,0.07) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .services-hero-inner {
+      max-width: var(--max-width);
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .services-h1 {
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      color: var(--text-on-dark);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+    }
+
+    .services-h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .services-hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: flex-start;
+      padding-bottom: 0.5rem;
+    }
+
+    .services-hero-desc {
+      font-size: 0.95rem;
+      color: rgba(240, 235, 224, 0.5);
+      max-width: 380px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .services-hero-stats {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .hero-mini-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .hero-mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .hero-mini-stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+    }
+
+    /* ─── FILTER STRIP ─── */
+    .filter-strip {
+      background: var(--dark-surface);
+      border-bottom: 1px solid var(--dark-border);
+      padding: 0 5%;
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 100;
+    }
+
+    .filter-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-inner::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.1rem 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.3s, border-color 0.3s;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--text-on-dark);
+      border-color: var(--accent);
+    }
+
+    /* ─── DRIPS MENU ─── */
+    .drips-menu {
+      background: var(--dark-bg);
+      padding: 0 5%;
+    }
+
+    .drips-menu-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .drips-category-block {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .drips-category-block:last-child { border-bottom: none; padding-bottom: 120px; }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .category-number {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim-dark);
+      letter-spacing: 0.12em;
+    }
+
+    .category-title {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+    }
+
+    .category-line {
+      flex: 1;
+      height: 1px;
+      background: var(--dark-border);
+    }
+
+    /* ─── DRIP ROW (editorial menu style) ─── */
+    .drip-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: start;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--dark-border);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .drip-row::before {
+      content: '';
+      position: absolute;
+      inset: 0 -5%;
+      background: var(--accent-subtle);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .drip-row:hover::before { opacity: 1; }
+
+    .drip-row:hover .drip-row-arrow { opacity: 1; transform: translateX(0); }
+
+    .drip-row-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: rgba(240, 235, 224, 0.35);
+      letter-spacing: 0.1em;
+      padding-top: 0.35rem;
+    }
+
+    .drip-row-body {}
+
+    .drip-row-top {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.625rem;
+    }
+
+    .drip-row-name {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: var(--text-on-dark);
+      transition: color 0.3s;
+    }
+
+    .drip-row:hover .drip-row-name { color: var(--accent-light); }
+
+    .drip-row-tag {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(196,154,82,0.22);
+      padding: 0.25rem 0.65rem;
+      border-radius: 1px;
+    }
+
+    .drip-row-desc {
+      font-size: 0.96rem;
+      color: rgba(240, 235, 224, 0.62);
+      line-height: 1.75;
+      max-width: 580px;
+      margin-bottom: 1.25rem;
+    }
+
+    .drip-row-ingredients {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .drip-ing-chip {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: rgba(240,235,224,0.35);
+      border: 1px solid rgba(240,235,224,0.08);
+      padding: 0.2rem 0.65rem;
+      border-radius: 1px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .drip-row:hover .drip-ing-chip {
+      color: rgba(240,235,224,0.55);
+      border-color: rgba(240,235,224,0.14);
+    }
+
+    .drip-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .drip-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--text-dim-dark);
+      letter-spacing: 0.08em;
+    }
+
+    .drip-meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-dim-dark);
+      flex-shrink: 0;
+    }
+
+    .drip-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.875rem;
+      padding-top: 0.25rem;
+    }
+
+    .drip-row-bag-img {
+      width: 100px;
+      object-fit: contain;
+      opacity: 0.85;
+      transition: opacity 0.3s, transform 0.4s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .drip-row:hover .drip-row-bag-img {
+      opacity: 1;
+      transform: translateY(-5px);
+    }
+
+    .drip-row-price {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      color: var(--text-on-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .drip-row-arrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.3s, transform 0.3s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    /* ─── POPULAR BADGE ─── */
+    .popular-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dark-bg);
+      background: var(--accent);
+      padding: 0.22rem 0.6rem;
+      border-radius: 1px;
+    }
+
+    /* ─── ADD-ONS ─── */
+    .addons {
+      background: var(--light-bg);
+      padding: 100px 5%;
+    }
+
+    .addons-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .addons-header {
+      margin-bottom: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+
+    .addons-h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--text-on-light);
+    }
+
+    .addons-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+      line-height: 1.75;
+      max-width: 360px;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--light-border);
+    }
+
+    .addon-item {
+      padding: 2rem;
+      border-right: 1px solid var(--light-border);
+      transition: background 0.3s;
+    }
+
+    .addon-item:last-child { border-right: none; }
+
+    .addon-item:hover { background: rgba(196,154,82,0.04); }
+
+    .addon-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-on-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .addon-benefit {
+      font-size: 0.8rem;
+      color: var(--text-muted-light);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .addon-price {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+    }
+
+    /* ─── FAQ ─── */
+    .faq {
+      background: var(--dark-surface);
+      padding: 100px 5%;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .faq-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .faq-sidebar {}
+
+    .faq-h2 {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--text-on-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-intro {
+      font-size: 0.875rem;
+      color: var(--text-muted-dark);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .faq-contact-link {
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(196,154,82,0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.3s;
+    }
+
+    .faq-contact-link:hover { border-color: var(--accent); }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: rgba(240,235,224,0.75);
+      transition: color 0.3s;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .faq-item.open .faq-question { color: var(--text-on-dark); }
+
+    .faq-question-icon {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--dark-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .faq-item.open .faq-question-icon {
+      border-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease-out);
+    }
+
+    .faq-answer-inner {
+      padding-bottom: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--text-muted-dark);
+      line-height: 1.8;
+    }
+
+    /* ─── BOOKING CTA ─── */
+    .services-cta {
+      background: var(--dark-bg);
+      border-top: 1px solid var(--dark-border);
+      padding: 80px 5%;
+      text-align: left;
+    }
+
+    .services-cta-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .services-cta-h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      color: var(--text-on-dark);
+    }
+
+    .services-cta-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted-dark);
+      margin-top: 0.5rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .services-hero-inner { grid-template-columns: 1fr; }
+      .addons-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .faq-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .addons-grid { grid-template-columns: 1fr 1fr; }
+      .addon-item:nth-child(2) { border-right: none; }
+      .addon-item:nth-child(1),
+      .addon-item:nth-child(2) { border-bottom: 1px solid var(--light-border); }
+    }
+
+    @media (max-width: 768px) {
+      .drip-row { grid-template-columns: 50px 1fr; }
+      .drip-row-right { display: none; }
+      .drip-row-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid var(--dark-border);
+      }
+      .services-cta-inner { flex-direction: column; align-items: flex-start; }
+      .addons-grid { grid-template-columns: 1fr; }
+      .addon-item { border-right: none; border-bottom: 1px solid var(--light-border); }
+      .addon-item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 600px) {
+      .services-hero { min-height: 55dvh; padding-bottom: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─── -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">INF<span>U</span>SE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="booking.html">Book</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="services-hero">
+    <div class="services-hero-inner">
+      <div class="reveal">
+        <p class="section-label">Our Formulations</p>
+        <h1 class="services-h1">
+          8 Signature<br>
+          IV <em>Drips.</em>
+        </h1>
+      </div>
+      <div class="services-hero-right reveal reveal-delay-2">
+        <p class="services-hero-desc">
+          Each formulation is developed by our medical team for a specific outcome. Select by category or let our nursing staff guide you to the right blend for your body.
+        </p>
+        <div class="services-hero-stats">
+          <div class="hero-mini-stat">
+            <span class="hero-mini-stat-val">8</span>
+            <span class="hero-mini-stat-label">Signature Drips</span>
+          </div>
+          <div class="hero-mini-stat">
+            <span class="hero-mini-stat-val">12+</span>
+            <span class="hero-mini-stat-label">Add-on Boosters</span>
+          </div>
+          <div class="hero-mini-stat">
+            <span class="hero-mini-stat-val">RN</span>
+            <span class="hero-mini-stat-label">Administered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FILTER STRIP ─── -->
+  <div class="filter-strip">
+    <div class="filter-inner">
+      <button class="filter-btn active" data-target="">All Drips</button>
+      <button class="filter-btn" data-target="section-wellness">Wellness</button>
+      <button class="filter-btn" data-target="section-immunity">Immunity</button>
+      <button class="filter-btn" data-target="section-energy">Energy</button>
+      <button class="filter-btn" data-target="section-beauty">Beauty</button>
+      <button class="filter-btn" data-target="section-performance">Performance</button>
+      <button class="filter-btn" data-target="section-performance">Recovery</button>
+      <button class="filter-btn" data-target="section-energy">Cognitive</button>
+    </div>
+  </div>
+
+  <!-- ─── DRIPS MENU ─── -->
+  <section class="drips-menu">
+    <div class="drips-menu-inner">
+
+      <!-- WELLNESS & FOUNDATION -->
+      <div class="drips-category-block" id="section-wellness">
+        <div class="category-header">
+          <span class="category-number">01</span>
+          <span class="category-title">Wellness & Foundation</span>
+          <div class="category-line"></div>
+        </div>
+
+        <!-- Myers Classic -->
+        <a href="booking.html?drip=myers" class="drip-row reveal">
+          <span class="drip-row-num">01</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Myers Classic</h2>
+              <span class="drip-row-tag">Gold Standard</span>
+              <span class="popular-badge">Most Popular</span>
+            </div>
+            <p class="drip-row-desc">The original high-dose vitamin infusion developed by Dr. John Myers. A precisely calibrated blend of essential vitamins and minerals that addresses fatigue, weak immunity, and general wellbeing — the starting point for IV therapy and the benchmark everything else is measured against.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Magnesium Chloride</span>
+              <span class="drip-ing-chip">B-Complex</span>
+              <span class="drip-ing-chip">Vitamin C (2g)</span>
+              <span class="drip-ing-chip">Vitamin B12</span>
+              <span class="drip-ing-chip">Calcium Gluconate</span>
+              <span class="drip-ing-chip">Normal Saline</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>45 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>All wellness levels</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Great starting drip</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$139</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Foundation -->
+        <a href="booking.html?drip=foundation" class="drip-row reveal">
+          <span class="drip-row-num">02</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Foundation</h2>
+              <span class="drip-row-tag">Hydration</span>
+            </div>
+            <p class="drip-row-desc">Pure, medical-grade hydration with a complete electrolyte complex. The essential baseline treatment for travel fatigue, dehydration, heat recovery, or anyone starting their IV therapy journey. Clean, simple, and remarkably effective.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Normal Saline (1L)</span>
+              <span class="drip-ing-chip">Electrolyte Complex</span>
+              <span class="drip-ing-chip">Potassium</span>
+              <span class="drip-ing-chip">Magnesium</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>30 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Entry level</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Daily use approved</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$99</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- IMMUNITY -->
+      <div class="drips-category-block" id="section-immunity">
+        <div class="category-header">
+          <span class="category-number">02</span>
+          <span class="category-title">Immunity</span>
+          <div class="category-line"></div>
+        </div>
+
+        <a href="booking.html?drip=immunity" class="drip-row reveal">
+          <span class="drip-row-num">03</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Immunity Shield</h2>
+              <span class="drip-row-tag">Immunity</span>
+            </div>
+            <p class="drip-row-desc">A high-dose Vitamin C infusion paired with targeted immune modulators. Used for cold and flu prevention, post-illness restoration, and seasonal immunity maintenance. The Vitamin C dose delivered here exceeds what any oral supplement can achieve without GI distress.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Vitamin C (5g)</span>
+              <span class="drip-ing-chip">Zinc Sulfate</span>
+              <span class="drip-ing-chip">B-Complex</span>
+              <span class="drip-ing-chip">Selenium</span>
+              <span class="drip-ing-chip">Lysine</span>
+              <span class="drip-ing-chip">Normal Saline</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>45 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Prevention & recovery</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$149</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- ENERGY & COGNITION -->
+      <div class="drips-category-block" id="section-energy">
+        <div class="category-header">
+          <span class="category-number">03</span>
+          <span class="category-title">Energy & Cognition</span>
+          <div class="category-line"></div>
+        </div>
+
+        <!-- Energize -->
+        <a href="booking.html?drip=energize" class="drip-row reveal">
+          <span class="drip-row-num">04</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Energize</h2>
+              <span class="drip-row-tag">Energy</span>
+            </div>
+            <p class="drip-row-desc">A targeted energy formulation designed around the body's mitochondrial pathways. Combines high-dose B12 with a full B-Complex, Taurine, and L-Carnitine to address chronic fatigue, low energy, and general sluggishness at a cellular level — not a caffeine spike.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Vitamin B12 (5mg)</span>
+              <span class="drip-ing-chip">B-Complex</span>
+              <span class="drip-ing-chip">Taurine</span>
+              <span class="drip-ing-chip">L-Carnitine</span>
+              <span class="drip-ing-chip">Magnesium</span>
+              <span class="drip-ing-chip">Normal Saline</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>45 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Fatigue & low energy</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$159</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Clarity -->
+        <a href="booking.html?drip=clarity" class="drip-row reveal">
+          <span class="drip-row-num">05</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Clarity</h2>
+              <span class="drip-row-tag">Cognitive</span>
+              <span class="popular-badge">Premium</span>
+            </div>
+            <p class="drip-row-desc">NAD+ (nicotinamide adenine dinucleotide) is the body's master molecule for cellular energy and DNA repair. This high-dose NAD+ infusion supports brain fog resolution, cognitive performance, and anti-aging at a cellular level. One of the most clinically significant formulations we offer.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">NAD+ (500mg)</span>
+              <span class="drip-ing-chip">Magnesium</span>
+              <span class="drip-ing-chip">Alpha Lipoic Acid</span>
+              <span class="drip-ing-chip">B-Complex</span>
+              <span class="drip-ing-chip">Vitamin C</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>60–90 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Brain fog & cognition</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Anti-aging</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$229</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- BEAUTY -->
+      <div class="drips-category-block" id="section-beauty">
+        <div class="category-header">
+          <span class="category-number">04</span>
+          <span class="category-title">Beauty</span>
+          <div class="category-line"></div>
+        </div>
+
+        <a href="booking.html?drip=radiance" class="drip-row reveal">
+          <span class="drip-row-num">06</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Radiance</h2>
+              <span class="drip-row-tag">Beauty</span>
+              <span class="popular-badge">Fan Favourite</span>
+            </div>
+            <p class="drip-row-desc">A skin and beauty formulation built around high-dose Glutathione, the body's master antioxidant. Glutathione reduces oxidative stress, supports skin brightening, and promotes cellular detoxification. Paired with Vitamin C for collagen synthesis and Biotin for hair, skin, and nail integrity.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Glutathione (1500mg)</span>
+              <span class="drip-ing-chip">Vitamin C (5g)</span>
+              <span class="drip-ing-chip">Biotin (10mg)</span>
+              <span class="drip-ing-chip">Zinc</span>
+              <span class="drip-ing-chip">B-Complex</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>60 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Skin, hair, nails</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Results in 3–5 sessions</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$179</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- PERFORMANCE & RECOVERY -->
+      <div class="drips-category-block" id="section-performance">
+        <div class="category-header">
+          <span class="category-number">05</span>
+          <span class="category-title">Performance & Recovery</span>
+          <div class="category-line"></div>
+        </div>
+
+        <!-- Athlete -->
+        <a href="booking.html?drip=athlete" class="drip-row reveal">
+          <span class="drip-row-num">07</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Athlete</h2>
+              <span class="drip-row-tag">Performance</span>
+            </div>
+            <p class="drip-row-desc">Formulated for pre-event priming and post-workout recovery. The amino acid complex supports muscle protein synthesis while Magnesium reduces cramping and accelerates recovery. Use 24 hours before competition or within 2 hours after intense training for optimal results.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Amino Acid Complex</span>
+              <span class="drip-ing-chip">Magnesium</span>
+              <span class="drip-ing-chip">Vitamin B12</span>
+              <span class="drip-ing-chip">Electrolyte Complex</span>
+              <span class="drip-ing-chip">Zinc</span>
+              <span class="drip-ing-chip">B-Complex</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>45 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Pre & post training</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$169</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Recovery -->
+        <a href="booking.html?drip=recovery" class="drip-row reveal">
+          <span class="drip-row-num">08</span>
+          <div class="drip-row-body">
+            <div class="drip-row-top">
+              <h2 class="drip-row-name">The Recovery</h2>
+              <span class="drip-row-tag">Recovery</span>
+            </div>
+            <p class="drip-row-desc">The fastest path back to functional. Designed for acute dehydration, post-celebration recovery, nausea, and general next-day restoration. Anti-nausea medication (Zofran) and pain management (Toradol) are available add-ons and require a brief intake assessment before administration.</p>
+            <div class="drip-row-ingredients">
+              <span class="drip-ing-chip">Normal Saline (1L)</span>
+              <span class="drip-ing-chip">B-Complex</span>
+              <span class="drip-ing-chip">Electrolyte Complex</span>
+              <span class="drip-ing-chip">Vitamin B12</span>
+              <span class="drip-ing-chip">Vitamin C</span>
+              <span class="drip-ing-chip">Zofran (optional)</span>
+            </div>
+            <div class="drip-row-meta">
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>45 min session</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Walk-in friendly</span>
+              <span class="drip-meta-item"><span class="drip-meta-dot"></span>Same-day available</span>
+            </div>
+          </div>
+          <div class="drip-row-right">
+            <img src="images/drip_bag.png" alt="IV Drip Bag" class="drip-row-bag-img">
+            <span class="drip-row-price">$189</span>
+            <span class="drip-row-arrow">
+              Book this drip
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── ADD-ONS ─── -->
+  <section class="addons">
+    <div class="addons-inner">
+      <div class="addons-header">
+        <div class="reveal">
+          <p class="section-label" style="color: var(--accent-dark);">Boosters</p>
+          <h2 class="addons-h2">Customize<br>your drip</h2>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <p class="addons-sub">
+            Add individual boosters to any base formulation. Our nursing staff will advise on which combinations are appropriate for your goals and health status.
+          </p>
+        </div>
+      </div>
+
+      <div class="addons-grid">
+        <div class="addon-item reveal">
+          <h3 class="addon-name">Extra Glutathione</h3>
+          <p class="addon-benefit">Additional antioxidant support. Pairs with any drip for enhanced cellular protection and skin benefits.</p>
+          <span class="addon-price">+$35</span>
+        </div>
+        <div class="addon-item reveal reveal-delay-1">
+          <h3 class="addon-name">Vitamin D3</h3>
+          <p class="addon-benefit">Critical for immune function, bone density, and mood regulation. Ideal for anyone with documented deficiency.</p>
+          <span class="addon-price">+$25</span>
+        </div>
+        <div class="addon-item reveal reveal-delay-2">
+          <h3 class="addon-name">Zofran (Anti-nausea)</h3>
+          <p class="addon-benefit">Prescription anti-nausea medication. Available with intake assessment. Essential for the Recovery drip.</p>
+          <span class="addon-price">+$30</span>
+        </div>
+        <div class="addon-item reveal reveal-delay-3">
+          <h3 class="addon-name">Toradol (Pain relief)</h3>
+          <p class="addon-benefit">Non-narcotic anti-inflammatory. Requires brief medical intake. Effective for headaches and muscle pain.</p>
+          <span class="addon-price">+$30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section class="faq">
+    <div class="faq-inner">
+      <div class="faq-sidebar reveal">
+        <p class="section-label">FAQ</p>
+        <h2 class="faq-h2">Common questions</h2>
+        <p class="faq-intro">If you don't find your answer here, our staff are available by phone or walk-in consultation before any session.</p>
+        <a href="booking.html" class="faq-contact-link">Book a consultation</a>
+      </div>
+
+      <div class="faq-list reveal reveal-delay-1">
+        <div class="faq-item">
+          <button class="faq-question">
+            Is IV therapy safe?
+            <span class="faq-question-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2V8M2 5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner">Yes. IV therapy is administered by licensed registered nurses under physician oversight. Each client completes a brief intake assessment before their first session to screen for contraindications. We use sterile, single-use equipment and pharmaceutical-grade nutrients.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How often should I get an IV drip?
+            <span class="faq-question-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2V8M2 5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner">Frequency depends on your goals. For general wellness maintenance, once every 2–4 weeks is common. Targeted treatments like The Radiance or The Clarity often show best results with 3–6 consecutive sessions spaced 1–2 weeks apart. Our team will give you a personalized protocol recommendation.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How long does a session take?
+            <span class="faq-question-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2V8M2 5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner">Most drips run between 30 and 60 minutes. The Foundation and Recovery drips are typically 30–45 minutes. The Clarity (NAD+) drip takes 60–90 minutes as NAD+ must be administered slowly to avoid discomfort. Plan for an extra 10 minutes for the intake consultation on your first visit.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do I need a prescription?
+            <span class="faq-question-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2V8M2 5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner">No prescription is required for standard formulations. All sessions are performed under a physician's standing order. Add-on medications like Zofran and Toradol require a brief on-site medical intake, which our nursing team facilitates at no additional charge.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What should I expect during my session?
+            <span class="faq-question-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2V8M2 5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner">You'll sit in a comfortable reclining chair while a nurse places a small IV catheter in your arm or hand. The drip runs automatically — most clients work on their laptop, read, or rest. A cool or flushing sensation is normal. Our nurses monitor you throughout and are on hand if you have any questions.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you accept insurance?
+            <span class="faq-question-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2V8M2 5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner">IV therapy for wellness purposes is typically not covered by insurance. We accept all major credit cards, HSA, and FSA cards. We can provide itemized receipts for FSA/HSA reimbursement purposes if your plan covers wellness-related IV treatments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BOTTOM CTA ─── -->
+  <section class="services-cta">
+    <div class="services-cta-inner reveal">
+      <div>
+        <h2 class="services-cta-h2">Not sure which drip is right for you?</h2>
+        <p class="services-cta-sub">Walk in and speak with our nursing team. Consultations are complimentary.</p>
+      </div>
+      <a href="booking.html" class="btn-primary">
+        Book a Consultation
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-logo">INF<span>U</span>SE</p>
+          <p class="footer-tagline">Medical-grade IV therapy administered by licensed professionals. Premium wellness, delivered precisely.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Navigate</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book a Session</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Drips</p>
+          <ul class="footer-links">
+            <li><a href="booking.html?drip=myers">The Myers Classic</a></li>
+            <li><a href="booking.html?drip=immunity">The Immunity Shield</a></li>
+            <li><a href="booking.html?drip=radiance">The Radiance</a></li>
+            <li><a href="booking.html?drip=athlete">The Athlete</a></li>
+            <li><a href="booking.html?drip=clarity">The Clarity</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Find Us</p>
+          <div class="footer-contact-row">
+            <p class="footer-contact-label">Address</p>
+            <p class="footer-contact-value">123 Wellness Boulevard<br>Suite 200, Miami, FL 33101</p>
+          </div>
+          <div class="footer-contact-row">
+            <p class="footer-contact-label">Hours</p>
+            <p class="footer-contact-value">Mon–Sat: 8am – 8pm<br>Sun: 10am – 5pm</p>
+          </div>
+          <div class="footer-contact-row">
+            <p class="footer-contact-label">Phone</p>
+            <p class="footer-contact-value">(305) 000-0000</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 INFUSE IV Bar. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Medical Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Filter buttons: toggle active + smooth scroll to section
+    const SCROLL_OFFSET = 80 + 50; // nav height + filter strip height
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const targetId = btn.dataset.target;
+        if (targetId) {
+          const target = document.getElementById(targetId);
+          if (target) {
+            const top = target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        } else {
+          // "All Drips" — scroll to top of the drips menu
+          const dripsMenu = document.querySelector('.drips-menu');
+          if (dripsMenu) {
+            const top = dripsMenu.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
